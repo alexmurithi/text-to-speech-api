@@ -1,0 +1,22 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: text-to-speech-redis
+    ports:
+      - "0.0.0.0:6379:6379"
+    command: redis-server --requirepass admin
+    volumes:
+      - redis-data:/data
+    networks:
+      - text-to-speech-network
+    healthcheck:
+      test: ["CMD", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  redis-data:
+networks:
+  text-to-speech-network:
+    driver: bridge

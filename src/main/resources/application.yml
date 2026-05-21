@@ -1,0 +1,24 @@
+server:
+  port: 9092
+spring:
+  application:
+    name: text-to-speech
+  ai:
+    model:
+      audio:
+        speech: elevenlabs
+    elevenlabs:
+      api-key: api-key
+      tts:
+        voice-id: voice-id
+        model-id: eleven_multilingual_v2
+
+  cache:
+    type: redis
+  data:
+    redis:
+      host: host
+      password: password
+      port: 6379
+      ssl:
+        enabled: false
